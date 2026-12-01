@@ -55,7 +55,7 @@ class VState(app: Context) {
     fun toggleTheme() { setBackdropTo(if (backdrop == 0) 1 else 0) }
     private fun setBackdropTo(b: Int) { backdrop = b; prefs.edit().putInt("backdrop", b).apply() }
 
-    fun setPortrait(on: Boolean) {
+    fun changePortrait(on: Boolean) {
         portrait = on
         prefs.edit().putBoolean("portrait", on).apply()
         zoom = zoom.coerceIn(1f, zMax)

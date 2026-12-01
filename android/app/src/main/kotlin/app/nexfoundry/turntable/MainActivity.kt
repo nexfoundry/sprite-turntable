@@ -332,7 +332,7 @@ fun Viewer(s: VState) {
                             item("Use built-in character", s.sourceId != "default") { s.useSource("default") }
                             item("Edit angleMap") { s.screen = "angles" }
                             item("Backdrop: " + BACKDROP_NAMES[s.backdrop] + " (tap to change)") { s.cycleBackdrop() }
-                            item((if (s.portrait) "✓ " else "") + "Portrait mode (zoom to 2.6×)") { s.setPortrait(!s.portrait) }
+                            item((if (s.portrait) "✓ " else "") + "Portrait mode (zoom to 2.6×)") { s.changePortrait(!s.portrait) }
                             item("Zoom: head") { s.zoomTo(0.5f, 0.07f) }
                             item("Zoom: ears") { s.zoomTo(0.6f, 0.12f) }
                             item("Zoom: shoulders") { s.zoomTo(0.5f, 0.25f) }
