@@ -210,8 +210,8 @@ fun Viewer(s: VState) {
                     val down = awaitFirstDown(requireUnconsumed = false)
                     s.auto = false
                     flingHolder[0]?.cancel()
-                    val g = geomOf(size.toSize(), density, s.fullscreen, botInsetS)
-                    val onRing = Ring.hit(down.position.x, down.position.y, g, 44f * density)
+                    val g = geomOf(size.toSize(), d, s.fullscreen, botInsetS)
+                    val onRing = Ring.hit(down.position.x, down.position.y, g, 44f * d)
                     val tracker = VelocityTracker()
                     tracker.addPosition(down.uptimeMillis, down.position)
                     var multi = false
@@ -325,7 +325,7 @@ fun Viewer(s: VState) {
                     Box {
                         GlassButton(Ic.More, light) { menu = true }
                         DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
-                            fun item(label: String, enabled: Boolean = true, act: () -> Unit) =
+                            @Composable fun item(label: String, enabled: Boolean = true, act: () -> Unit) =
                                 DropdownMenuItem(text = { Text(label) }, enabled = enabled, onClick = { menu = false; act() })
                             item("Import folder…") { treeLauncher.launch(null) }
                             item("Import ZIP…") { zipLauncher.launch(arrayOf("application/zip", "application/x-zip-compressed", "application/octet-stream")) }
